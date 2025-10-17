@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      margin: 0 auto;
+    }
+    .main {
+      width: 1540px;
+      height: 360px;
+      background-image: url(images.jpg);
+      
+    }
+    img {
+      width: 200px;
+      position: absolute;
+    }
+    #car1 {
+      margin-top: 20px;
+      margin-left: 0px;
+    }
+    #car2 {
+      margin-top: 190px;
+      margin-left: 0px;
+    }
+  </style>
+ <body onkeypress="carFunction(event)">
+    
+    <div class="main">
+      <img src="CAR1.webp" id="car1" style="left: 0px;">
+      <img src="CAR2.webp" id="car2" style="left: 0px;">
+    </div>
+    <script>
+     
+      let car1 = document.getElementById("car1");
+      let car2 = document.getElementById("car2");
+      let cgo1 = 0;
+      let cgo2 = 0;
+      function carFunction(event) {
+        let key = event.key;
+        if (key == "r") {
+          cgo1 += 50;
+          car1.style.left = cgo1 + "px";
+        } else if (key == "y") {
+          cgo2 += 50;
+          car2.style.left = cgo2 + "px";
+        }
+        if (cgo1 > 1350) {
+          win();
+          alert("Улаан машин хожлоо");
+        } else if (cgo2 > 1350) {
+          win();
+          alert("Шар машин хожлоо");
+        }
+        function win() {
+          cgo1 = 0;
+          cgo2 = 0;
+          car1.style.left = "0px";
+          car2.style.left = "0px";
+        }
+      }
+    
+    </script>
+</body>
+</html>
